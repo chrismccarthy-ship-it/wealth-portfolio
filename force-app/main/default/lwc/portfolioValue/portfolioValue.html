@@ -1,0 +1,77 @@
+<template>
+    <article class="recipe-card" aria-label={cardTitle}>
+        <header class="recipe-card__header">
+            <div class="recipe-card__brand">
+                <template lwc:if={showLogo}>
+                    <img class="recipe-card__logo" src={logoUrl} alt={logoAltText} />
+                </template>
+                <h2 class="recipe-card__title">{cardTitle}</h2>
+            </div>
+            <template lwc:if={showHeaderLink}>
+                <a class="recipe-link" href={linkHref} onclick={handleHeaderLink}>{headerLinkLabel} &rsaquo;</a>
+            </template>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <p class="recipe-empty recipe-empty--error">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={isEmpty}>
+            <p class="recipe-empty">{emptyMessage}</p>
+        </template>
+        <template lwc:else>
+            <div class="util-stack">
+                <div>
+                    <p class="pv-total util-text--num">{totalDisplay}</p>
+                    <template lwc:if={showAsOf}>
+                        <p class="util-text--caption">{model.asOf}</p>
+                    </template>
+                </div>
+
+                <template lwc:if={showMetrics}>
+                    <dl class="util-stack util-stack--tight pv-metrics">
+                        <template for:each={metrics} for:item="m">
+                            <div key={m.key} class="util-between">
+                                <dt>{m.label}</dt>
+                                <dd class={m.valueClass}>{m.display}</dd>
+                            </div>
+                        </template>
+                    </dl>
+                </template>
+
+                <template lwc:if={showChart}>
+                    <figure class="pv-chart">
+                        <figcaption class="pv-chart__flag">
+                            <span class="util-text--strong">{chart.lastLabel}</span>
+                            <span class="util-text--strong util-text--num">{chart.lastValue}</span>
+                        </figcaption>
+                        <div class="pv-chart__body">
+                            <svg class="pv-chart__svg" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label={chart.ariaLabel}>
+                                <path class="pv-chart__area" d={chart.areaPath}></path>
+                                <path class="pv-chart__line" d={chart.linePath}></path>
+                            </svg>
+                            <ul class="pv-chart__ticks">
+                                <template for:each={chart.ticks} for:item="t">
+                                    <li key={t.key} class="util-text--num">{t.label}</li>
+                                </template>
+                            </ul>
+                        </div>
+                        <ul class="pv-chart__xlabels">
+                            <template for:each={chart.xLabels} for:item="x">
+                                <li key={x.key}>{x.label}</li>
+                            </template>
+                        </ul>
+                    </figure>
+                </template>
+
+                <template lwc:if={showRangeSelector}>
+                    <div class="util-cluster" role="group" aria-label="Chart date range">
+                        <template for:each={rangeOptions} for:item="r">
+                            <button key={r.key} type="button" class={r.cssClass} data-key={r.key}
+                                aria-pressed={r.pressed} onclick={handleRange}>{r.label}</button>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </article>
+</template>

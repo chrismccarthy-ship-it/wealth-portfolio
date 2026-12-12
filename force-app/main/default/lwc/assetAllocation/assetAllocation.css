@@ -1,0 +1,46 @@
+@import 'c/portfolioStyles';
+
+.aa-donut {
+    position: relative;
+    width: min(100%, var(--slds-g-sizing-16, 15rem));
+    margin: 0 auto;
+}
+
+.aa-donut__svg {
+    display: block;
+    width: 100%;
+    transform: rotate(-90deg);
+}
+
+.aa-donut__seg {
+    fill: none;
+    stroke-width: 18;
+}
+
+.aa-donut__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.aa-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.aa-legend__dot {
+    width: var(--slds-g-spacing-3, 0.75rem);
+    height: var(--slds-g-spacing-3, 0.75rem);
+    border-radius: var(--slds-g-radius-border-circle, 50%);
+    flex-shrink: 0;
+}
+
+.aa-legend__name {
+    text-align: left;
+    white-space: normal;
+}

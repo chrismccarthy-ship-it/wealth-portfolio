@@ -1,0 +1,86 @@
+@import 'c/portfolioStyles';
+
+.pv-total {
+    margin: 0;
+    font-size: var(--slds-g-font-scale-5, 1.75rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    line-height: var(--slds-g-font-lineheight-2, 1.25);
+    color: var(--slds-g-color-on-surface-3, #03234d);
+}
+
+.pv-metrics {
+    margin: 0;
+}
+
+.pv-metrics dt {
+    font-weight: var(--slds-g-font-weight-4, 400);
+}
+
+.pv-metrics dd {
+    margin: 0;
+    font-weight: var(--slds-g-font-weight-7, 700);
+}
+
+.pv-chart {
+    margin: 0;
+}
+
+.pv-chart__flag {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    margin-left: auto;
+    width: fit-content;
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+    font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+    color: var(--slds-g-color-on-accent-1, #ffffff);
+    background: var(--slds-g-color-neutral-base-40, #5c5c5c);
+    border-radius: var(--slds-g-radius-border-1, 0.125rem) var(--slds-g-radius-border-1, 0.125rem) 0 0;
+}
+
+.pv-chart__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    border-top: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-2, #747474);
+}
+
+.pv-chart__svg {
+    display: block;
+    width: 100%;
+    height: var(--slds-g-sizing-14, 7.5rem);
+}
+
+.pv-chart__area {
+    fill: var(--slds-g-color-accent-2, #0b5cab);
+    opacity: 0.85;
+}
+
+.pv-chart__line {
+    fill: none;
+    stroke: var(--slds-g-color-accent-3, #032d60);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.pv-chart__ticks,
+.pv-chart__xlabels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+}
+
+.pv-chart__ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pv-chart__xlabels {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--slds-g-spacing-1, 0.25rem);
+    padding-right: var(--slds-g-spacing-10, 3.5rem);
+}

@@ -1,0 +1,208 @@
+/* Shared styles for the portfolio section components.
+   Every visual value is an SLDS 2 global styling hook with a fallback. */
+
+:host {
+    display: block;
+}
+
+/* ── Card recipe ───────────────────────────────────────────── */
+.recipe-card {
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    color: var(--slds-g-color-on-surface-1, #181818);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-3, 0.5rem);
+    box-shadow: var(--slds-g-shadow-1, 0 1px 2px rgba(0, 0, 0, 0.08));
+    padding: var(--slds-g-spacing-4, 1rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.8125rem);
+    line-height: var(--slds-g-font-lineheight-4, 1.5);
+}
+
+.recipe-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    margin-bottom: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.recipe-card__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    min-width: 0;
+}
+
+/* Small company logo slot */
+.recipe-card__logo {
+    height: var(--slds-g-sizing-7, 1.5rem);
+    max-width: var(--slds-g-sizing-12, 5rem);
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.recipe-card__title {
+    margin: 0;
+    font-size: var(--slds-g-font-scale-1, 1rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-3, #03234d);
+    line-height: var(--slds-g-font-lineheight-2, 1.25);
+}
+
+/* ── Utilities ─────────────────────────────────────────────── */
+.util-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.util-stack--tight {
+    gap: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.util-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.util-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.util-text--caption {
+    font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+}
+
+.util-text--strong {
+    font-weight: var(--slds-g-font-weight-7, 700);
+}
+
+.util-text--num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.util-text--truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.util-text--center {
+    text-align: center;
+}
+
+.pf-tone--up {
+    color: var(--slds-g-color-success-1, #2e844a);
+}
+
+.pf-tone--down {
+    color: var(--slds-g-color-error-1, #ba0517);
+}
+
+/* ── Link ──────────────────────────────────────────────────── */
+.recipe-link {
+    color: var(--slds-g-color-accent-2, #0b5cab);
+    font-weight: var(--slds-g-font-weight-6, 600);
+    text-decoration: none;
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.recipe-link:hover {
+    text-decoration: underline;
+}
+
+.recipe-link:focus-visible,
+.recipe-pill:focus-visible,
+.recipe-row--action:focus-visible {
+    outline: var(--slds-g-sizing-border-2, 2px) solid var(--slds-g-color-accent-2, #0b5cab);
+    outline-offset: var(--slds-g-sizing-border-2, 2px);
+}
+
+/* ── Pill buttons (range selector, tabs) ───────────────────── */
+.recipe-pill {
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-3, 0.75rem);
+    min-height: var(--slds-g-sizing-9, 2rem);
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-2, #747474);
+    border-radius: var(--slds-g-radius-border-pill, 15rem);
+    cursor: pointer;
+}
+
+.recipe-pill:hover {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+.recipe-pill--active {
+    color: var(--slds-g-color-accent-3, #032d60);
+    background: var(--slds-g-color-accent-container-1, #eef4ff);
+    border-color: var(--slds-g-color-accent-2, #0b5cab);
+    box-shadow: inset 0 0 0 var(--slds-g-sizing-border-1, 1px) var(--slds-g-color-accent-2, #0b5cab);
+}
+
+/* ── Rows and tables ───────────────────────────────────────── */
+.recipe-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recipe-table th {
+    text-align: left;
+    padding: var(--slds-g-spacing-2, 0.5rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-1, #181818);
+    border-bottom: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+}
+
+.recipe-table td {
+    padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-2, 0.5rem);
+    border-bottom: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    vertical-align: middle;
+}
+
+.recipe-table .is-num {
+    text-align: right;
+}
+
+.recipe-table tbody tr:nth-child(odd) td {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+.recipe-table tbody tr:hover td {
+    background: var(--slds-g-color-accent-container-1, #eef4ff);
+}
+
+/* ── States ────────────────────────────────────────────────── */
+.recipe-empty {
+    padding: var(--slds-g-spacing-6, 1.5rem) var(--slds-g-spacing-4, 1rem);
+    text-align: center;
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+
+.recipe-empty--error {
+    color: var(--slds-g-color-error-1, #ba0517);
+    background: var(--slds-g-color-error-container-1, #fef1ee);
+}
+
+.recipe-footnote {
+    margin-top: var(--slds-g-spacing-3, 0.75rem);
+    text-align: center;
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+}

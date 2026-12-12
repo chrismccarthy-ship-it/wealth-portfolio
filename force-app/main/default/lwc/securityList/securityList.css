@@ -1,0 +1,54 @@
+@import 'c/portfolioStyles';
+
+.sl-listname {
+    margin: 0;
+    color: var(--slds-g-color-accent-2, #0b5cab);
+}
+
+.sl-security {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    min-width: 0;
+}
+
+.sl-security__text {
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.sl-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--slds-g-sizing-9, 2rem);
+    height: var(--slds-g-sizing-9, 2rem);
+    flex-shrink: 0;
+    font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-circle, 50%);
+}
+
+.sl-symbol {
+    font-weight: var(--slds-g-font-weight-7, 700);
+}
+
+/* Fixed layout so long security names truncate instead of widening the card */
+.sl-table {
+    table-layout: fixed;
+}
+
+.sl-table th.is-num {
+    width: 42%;
+}
+
+.sl-table td {
+    overflow: hidden;
+}
+
+.sl-security__text > * {
+    max-width: 100%;
+}

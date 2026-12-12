@@ -1,0 +1,85 @@
+<template>
+    <article class="recipe-card" aria-label={cardTitle}>
+        <header class="recipe-card__header">
+            <div class="recipe-card__brand">
+                <template lwc:if={showLogo}>
+                    <img class="recipe-card__logo" src={logoUrl} alt={logoAltText} />
+                </template>
+                <h2 class="recipe-card__title">{cardTitle}</h2>
+            </div>
+            <template lwc:if={showHeaderLink}>
+                <a class="recipe-link" href={linkHref} onclick={handleHeaderLink}>{headerLinkLabel} &rsaquo;</a>
+            </template>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <p class="recipe-empty recipe-empty--error">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={isEmpty}>
+            <p class="recipe-empty">{emptyMessage}</p>
+        </template>
+        <template lwc:else>
+            <div class="util-stack">
+                <template lwc:if={showTabs}>
+                    <div class="util-cluster" role="group" aria-label="List to show">
+                        <template for:each={tabOptions} for:item="t">
+                            <button key={t.key} type="button" class={t.cssClass} data-key={t.key}
+                                aria-pressed={t.pressed} onclick={handleTab}>{t.label}</button>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:elseif={showListName}>
+                    <p class="util-text--strong sl-listname">{activeTabLabel}</p>
+                </template>
+
+                <template lwc:if={hasRows}>
+                    <table class="recipe-table sl-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">{symbolLabel}</th>
+                                <template lwc:if={showValueColumn}>
+                                    <th scope="col" class="is-num">{valueLabel}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="r">
+                                <tr key={r.key}>
+                                    <td>
+                                        <span class="sl-security">
+                                            <template lwc:if={showAvatar}>
+                                                <span class="sl-avatar" aria-hidden="true">{r.initial}</span>
+                                            </template>
+                                            <span class="util-stack util-stack--tight sl-security__text">
+                                                <button type="button" class="recipe-link sl-symbol" data-key={r.key} onclick={handleRow}>{r.symbol}</button>
+                                                <template lwc:if={r.showName}>
+                                                    <span class="util-text--caption util-text--truncate">{r.name}</span>
+                                                </template>
+                                            </span>
+                                        </span>
+                                    </td>
+                                    <template lwc:if={showValueColumn}>
+                                        <td class="is-num">
+                                            <span class="util-stack util-stack--tight">
+                                                <span class="util-text--num util-text--strong">{r.valueDisplay}</span>
+                                                <template lwc:if={r.showChange}>
+                                                    <span class={r.changeClass}>{r.changeDisplay}</span>
+                                                </template>
+                                            </span>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+                <template lwc:else>
+                    <p class="recipe-empty">{emptyMessage}</p>
+                </template>
+            </div>
+            <template lwc:if={showFooter}>
+                <p class="recipe-footnote">{footerText}</p>
+            </template>
+        </template>
+    </article>
+</template>

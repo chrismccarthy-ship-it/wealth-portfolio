@@ -1,0 +1,63 @@
+<template>
+    <article class="recipe-card" aria-label={cardTitle}>
+        <header class="recipe-card__header">
+            <div class="recipe-card__brand">
+                <template lwc:if={showLogo}>
+                    <img class="recipe-card__logo" src={logoUrl} alt={logoAltText} />
+                </template>
+                <h2 class="recipe-card__title">{cardTitle}</h2>
+            </div>
+            <template lwc:if={showHeaderLink}>
+                <a class="recipe-link" href={linkHref} onclick={handleHeaderLink}>{headerLinkLabel} &rsaquo;</a>
+            </template>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <p class="recipe-empty recipe-empty--error">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={isEmpty}>
+            <p class="recipe-empty">{emptyMessage}</p>
+        </template>
+        <template lwc:else>
+            <div class="util-stack">
+                <template lwc:if={showAsOf}>
+                    <p class="util-text--caption">{model.asOf}</p>
+                </template>
+
+                <template lwc:if={showIndices}>
+                    <ul class="mk-indices">
+                        <template for:each={indices} for:item="ix">
+                            <li key={ix.key} class="util-stack util-stack--tight mk-index">
+                                <span class="util-text--strong">{ix.name}</span>
+                                <template lwc:if={showValue}>
+                                    <span class="util-text--num">{ix.valueDisplay}</span>
+                                </template>
+                                <template lwc:if={showChange}>
+                                    <span class={ix.toneClass}>{ix.changeDisplay}</span>
+                                </template>
+                                <template lwc:if={showChangePct}>
+                                    <span class={ix.toneClass}>({ix.pctDisplay})</span>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={showBrief}>
+                    <section class="mk-brief util-stack util-stack--tight">
+                        <p class="util-cluster">
+                            <span class="util-text--strong">{briefTitle}</span>
+                            <template lwc:if={model.brief.time}>
+                                <span class="util-text--caption">{model.brief.time}</span>
+                            </template>
+                        </p>
+                        <p class="mk-brief__text">{model.brief.text}</p>
+                        <template lwc:if={showBriefLink}>
+                            <a class="recipe-link" href={briefHref} onclick={handleBriefLink}>{briefLinkLabel} &rsaquo;</a>
+                        </template>
+                    </section>
+                </template>
+            </div>
+        </template>
+    </article>
+</template>

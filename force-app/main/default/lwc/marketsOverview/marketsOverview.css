@@ -1,0 +1,32 @@
+@import 'c/portfolioStyles';
+
+.mk-indices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--slds-g-sizing-12, 5rem), 1fr));
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.mk-index {
+    min-width: 0;
+}
+
+.mk-brief {
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+
+.mk-brief p {
+    margin: 0;
+}
+
+.mk-brief__text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}

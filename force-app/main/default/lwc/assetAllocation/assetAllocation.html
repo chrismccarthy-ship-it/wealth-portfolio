@@ -1,0 +1,76 @@
+<template>
+    <article class="recipe-card" aria-label={cardTitle}>
+        <header class="recipe-card__header">
+            <div class="recipe-card__brand">
+                <template lwc:if={showLogo}>
+                    <img class="recipe-card__logo" src={logoUrl} alt={logoAltText} />
+                </template>
+                <h2 class="recipe-card__title">{cardTitle}</h2>
+            </div>
+            <template lwc:if={showHeaderLink}>
+                <a class="recipe-link" href={linkHref} onclick={handleHeaderLink}>{headerLinkLabel} &rsaquo;</a>
+            </template>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <p class="recipe-empty recipe-empty--error">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={isEmpty}>
+            <p class="recipe-empty">{emptyMessage}</p>
+        </template>
+        <template lwc:else>
+            <div class="util-stack">
+                <template lwc:if={showDonut}>
+                    <div class="aa-donut">
+                        <svg class="aa-donut__svg" viewBox="0 0 120 120" role="img" aria-label={donutAriaLabel}>
+                            <template for:each={segments} for:item="s">
+                                <circle key={s.key} class="aa-donut__seg" cx="60" cy="60" r="48"
+                                    stroke-dasharray={s.dash} stroke-dashoffset={s.offset} style={s.strokeStyle}></circle>
+                            </template>
+                        </svg>
+                        <template lwc:if={showTotal}>
+                            <div class="aa-donut__center">
+                                <span>{totalLabel}</span>
+                                <span class="util-text--strong util-text--num">{totalDisplay}</span>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={showTable}>
+                    <table class="recipe-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">{nameLabel}</th>
+                                <template lwc:if={showAllocation}>
+                                    <th scope="col" class="is-num">{allocationLabel}</th>
+                                </template>
+                                <template lwc:if={showValue}>
+                                    <th scope="col" class="is-num">{valueLabel}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="r">
+                                <tr key={r.key}>
+                                    <td>
+                                        <span class="aa-legend">
+                                            <span class="aa-legend__dot" style={r.dotStyle}></span>
+                                            <button type="button" class="recipe-link aa-legend__name" data-key={r.key} onclick={handleRow}>{r.name}</button>
+                                        </span>
+                                    </td>
+                                    <template lwc:if={showAllocation}>
+                                        <td class="is-num util-text--num util-text--strong">{r.pctDisplay}</td>
+                                    </template>
+                                    <template lwc:if={showValue}>
+                                        <td class="is-num util-text--num util-text--strong">{r.valueDisplay}</td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+            </div>
+        </template>
+    </article>
+</template>

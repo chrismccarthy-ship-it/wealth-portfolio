@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Security List</masterLabel>
+    <description>List of securities for a positions summary or a watchlist, with optional tabs. Titles, columns and sections are configurable.</description>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+            <property name="cardTitle" type="String" label="Card title" default="Positions summary" description="Heading shown at the top of the card." />
+            <property name="logoUrl" type="String" label="Logo URL" description="Small company logo shown beside the title. Use a static resource path such as /resource/CompanyLogo, or an https URL that is a CSP Trusted Site." />
+            <property name="logoAltText" type="String" label="Logo alt text" default="Company logo" description="Text read by screen readers for the logo." />
+            <property name="headerLinkLabel" type="String" label="Header link label" default="See all positions" description="Text of the link in the card header." />
+            <property name="headerLinkUrl" type="String" label="Header link URL" description="Where the header link goes. Leave blank to only fire the headerlinkclick event." />
+            <property name="hideHeaderLink" type="Boolean" label="Hide header link" default="false" />
+            <property name="currencyCode" type="String" label="Currency code" default="USD" description="ISO code used to format money, such as USD or EUR." />
+            <property name="valueFormat" type="String" label="Value format" default="number" datasource="number,currency" description="How the value column is shown." />
+            <property name="maxRows" type="Integer" label="Rows to show" default="5" description="Use 0 to show every row." />
+            <property name="footerTemplate" type="String" label="Footer text" default="Showing {shown} of {total} securities" description="{shown} and {total} are replaced with the counts." />
+            <property name="hideTabs" type="Boolean" label="Hide tabs" default="false" />
+            <property name="hideFooter" type="Boolean" label="Hide footer" default="false" />
+            <property name="sourceJson" type="String" label="Data (JSON)" description="The card&apos;s data as JSON. Leave blank to show sample data. See the README for the shape." />
+            <property name="disableSampleData" type="Boolean" label="Turn off sample data" default="false" description="When ticked and no data is supplied, the card shows its empty message instead of sample data." />
+            <property name="hiddenFields" type="String" label="Hidden fields" description="Comma-separated keys of fields, rows or tabs to hide. Example: income, cash" />
+            <property name="fieldLabels" type="String" label="Field labels" description="Rename fields: key=Label pairs separated by semicolons. Example: dayGain=Today; cash=Cash balance" />
+            <property name="emptyMessage" type="String" label="Empty message" default="No securities to show." description="Shown when there is no data." />
+        </targetConfig>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="cardTitle" type="String" label="Card title" default="Positions summary" description="Heading shown at the top of the card." />
+            <property name="logoUrl" type="String" label="Logo URL" description="Small company logo shown beside the title. Use a static resource path such as /resource/CompanyLogo, or an https URL that is a CSP Trusted Site." />
+            <property name="logoAltText" type="String" label="Logo alt text" default="Company logo" description="Text read by screen readers for the logo." />
+            <property name="headerLinkLabel" type="String" label="Header link label" default="See all positions" description="Text of the link in the card header." />
+            <property name="headerLinkUrl" type="String" label="Header link URL" description="Where the header link goes. Leave blank to only fire the headerlinkclick event." />
+            <property name="hideHeaderLink" type="Boolean" label="Hide header link" default="false" />
+            <property name="currencyCode" type="String" label="Currency code" default="USD" description="ISO code used to format money, such as USD or EUR." />
+            <property name="valueFormat" type="String" label="Value format" default="number" datasource="number,currency" description="How the value column is shown." />
+            <property name="maxRows" type="Integer" label="Rows to show" default="5" description="Use 0 to show every row." />
+            <property name="footerTemplate" type="String" label="Footer text" default="Showing {shown} of {total} securities" description="{shown} and {total} are replaced with the counts." />
+            <property name="hideTabs" type="Boolean" label="Hide tabs" default="false" />
+            <property name="hideFooter" type="Boolean" label="Hide footer" default="false" />
+            <property name="sourceJson" type="String" label="Data (JSON)" description="The card&apos;s data as JSON. Leave blank to show sample data. See the README for the shape." />
+            <property name="disableSampleData" type="Boolean" label="Turn off sample data" default="false" description="When ticked and no data is supplied, the card shows its empty message instead of sample data." />
+            <property name="hiddenFields" type="String" label="Hidden fields" description="Comma-separated keys of fields, rows or tabs to hide. Example: income, cash" />
+            <property name="fieldLabels" type="String" label="Field labels" description="Rename fields: key=Label pairs separated by semicolons. Example: dayGain=Today; cash=Cash balance" />
+            <property name="emptyMessage" type="String" label="Empty message" default="No securities to show." description="Shown when there is no data." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
